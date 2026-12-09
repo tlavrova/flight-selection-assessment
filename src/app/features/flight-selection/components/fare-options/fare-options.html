@@ -1,0 +1,18 @@
+<span class="fare-options__label" [id]="labelId()">Choose a fare:</span>
+<mat-radio-group
+  class="fare-options__group"
+  [name]="groupName()"
+  [value]="selectedFareClass()"
+  [attr.aria-labelledby]="labelId() + ' ' + describedFlightId()"
+  (change)="onChange($event)"
+>
+  @for (fare of fares(); track fare.fareClass) {
+    <mat-radio-button
+      class="fare-options__fare"
+      [class.fare-options__fare--selected]="fare.fareClass === selectedFareClass()"
+      [value]="fare.fareClass"
+    >
+      {{ fare.name }} · {{ fare.price | currency: 'USD' : 'symbol' : '1.0-0' }}
+    </mat-radio-button>
+  }
+</mat-radio-group>

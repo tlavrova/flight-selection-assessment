@@ -1,5 +1,3 @@
-@use '@angular/material' as mat;
-@use 'a11y';
 @use 'breakpoints' as bp;
 @use 'tokens';
 
@@ -94,48 +92,7 @@
   }
 
   &__fares {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    align-items: center;
     padding: 0.75rem 1rem;
     border-top: 1px solid var(--mat-sys-outline-variant);
-  }
-
-  &__fares-label {
-    color: var(--mat-sys-on-surface-variant);
-  }
-
-  &__fare-group {
-    // 44px radio hit area so each fare meets the touch-target minimum.
-    @include mat.radio-overrides(
-      (
-        state-layer-size: tokens.$touch-target,
-      )
-    );
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  &__fare {
-    display: inline-flex;
-    align-items: center;
-    min-height: tokens.$touch-target;
-    padding-right: 0.75rem;
-    border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: tokens.$radius-sm;
-
-    // Material's focus ripple is too faint (under 3:1), so ring the whole option.
-    &:has(input:focus-visible) {
-      @include a11y.focus-ring;
-    }
-
-    &--selected {
-      border: 2px solid var(--mat-sys-primary);
-      background: var(--mat-sys-primary-container);
-      font-weight: 500;
-    }
   }
 }
