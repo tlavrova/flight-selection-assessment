@@ -1,0 +1,8 @@
+<mat-form-field class="sort-control" appearance="outline" subscriptSizing="dynamic">
+  <mat-label>Sort by</mat-label>
+  <mat-select [value]="sortKey()" (selectionChange)="sortKeyChange.emit($event.value)">
+    @for (option of options; track option.value) {
+      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

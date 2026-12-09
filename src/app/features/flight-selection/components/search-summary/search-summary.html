@@ -1,0 +1,25 @@
+@let search = criteria();
+<section class="search-summary" aria-labelledby="search-heading">
+  <h2 id="search-heading" class="visually-hidden">Your search</h2>
+  <dl class="search-summary__list">
+    <div class="search-summary__item">
+      <dt>From</dt>
+      <dd>{{ search.origin.city }} ({{ search.origin.code }})</dd>
+    </div>
+    <div class="search-summary__item">
+      <dt>To</dt>
+      <dd>{{ search.destination.city }} ({{ search.destination.code }})</dd>
+    </div>
+    <div class="search-summary__item">
+      <dt>Dates</dt>
+      <dd>{{ search.departureDate | date: 'MMM d' }} – {{ search.returnDate | date: 'MMM d' }}</dd>
+    </div>
+    <div class="search-summary__item">
+      <dt>Passengers</dt>
+      <dd>
+        {{ search.passengers }} {{ search.passengers === 1 ? 'Adult' : 'Adults' }} ·
+        {{ search.cabin }}
+      </dd>
+    </div>
+  </dl>
+</section>

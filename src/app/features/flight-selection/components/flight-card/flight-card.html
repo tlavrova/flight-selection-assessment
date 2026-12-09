@@ -1,0 +1,66 @@
+@let f = flight();
+<article
+  class="flight-card"
+  [class.flight-card--selected]="isSelected()"
+  [attr.aria-labelledby]="headingId()"
+>
+  <div class="flight-card__main">
+    <div class="flight-card__airline">
+      <span class="flight-card__logo" aria-hidden="true">{{ f.airline.code }}</span>
+      <div>
+        <h3 class="flight-card__name" [id]="headingId()">
+          {{ f.airline.name }}
+          <span class="visually-hidden"> {{ f.flightNumber }}, departs {{ f.departureTime }} </span>
+        </h3>
+        <p class="flight-card__meta">{{ f.flightNumber }} · {{ f.aircraft }}</p>
+      </div>
+    </div>
+
+    <div class="flight-card__journey">
+      <p class="flight-card__point">
+        <span class="visually-hidden">Departs</span>
+        <span class="flight-card__time">{{ f.departureTime }}</span>
+        <span class="flight-card__meta">{{ f.origin.code }} · {{ f.origin.city }}</span>
+      </p>
+      <p class="flight-card__path">
+        <span class="visually-hidden">Duration</span>
+        <span>{{ duration() }}</span>
+        <span class="flight-card__line" aria-hidden="true"></span>
+        <span class="flight-card__meta">{{ stops() }}</span>
+      </p>
+      <p class="flight-card__point">
+        <span class="visually-hidden">Arrives</span>
+        <span class="flight-card__time">{{ f.arrivalTime }}</span>
+        <span class="flight-card__meta">{{ f.destination.code }} · {{ f.destination.city }}</span>
+      </p>
+    </div>
+
+    @if (isSelected()) {
+      <p class="flight-card__badge">
+        <mat-icon aria-hidden="true">check_circle</mat-icon>
+        Selected
+      </p>
+    }
+  </div>
+
+  <div class="flight-card__fares">
+    <span class="flight-card__fares-label" [id]="faresLabelId()">Choose a fare:</span>
+    <mat-radio-group
+      class="flight-card__fare-group"
+      [name]="f.id + '-fare'"
+      [value]="selectedFareClass()"
+      [attr.aria-labelledby]="faresLabelId() + ' ' + headingId()"
+      (change)="onFareChange($event)"
+    >
+      @for (fare of f.fares; track fare.fareClass) {
+        <mat-radio-button
+          class="flight-card__fare"
+          [class.flight-card__fare--selected]="fare.fareClass === selectedFareClass()"
+          [value]="fare.fareClass"
+        >
+          {{ fare.name }} · {{ fare.price | currency: 'USD' : 'symbol' : '1.0-0' }}
+        </mat-radio-button>
+      }
+    </mat-radio-group>
+  </div>
+</article>

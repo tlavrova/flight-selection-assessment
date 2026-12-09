@@ -3,8 +3,11 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Assessment starter',
-    loadComponent: () => import('./features/home/home').then((m) => m.Home),
+    title: 'Choose your flight',
+    loadComponent: () =>
+      import('./features/flight-selection/flight-selection-page/flight-selection-page').then(
+        (m) => m.FlightSelectionPage,
+      ),
   },
   { path: '**', redirectTo: '' },
 ];

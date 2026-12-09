@@ -1,0 +1,29 @@
+@use 'breakpoints' as bp;
+
+.search-summary {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.75rem;
+  background: var(--mat-sys-surface-container-lowest);
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  &__item {
+    dt {
+      font: var(--mat-sys-label-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mat-sys-on-surface-variant);
+    }
+
+    dd {
+      margin: 0.25rem 0 0;
+      font: var(--mat-sys-title-medium);
+    }
+  }
+}

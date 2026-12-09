@@ -1,0 +1,73 @@
+@use 'breakpoints' as bp;
+
+.page {
+  &__breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+
+    li + li::before {
+      content: '/';
+      margin-right: 0.5rem;
+    }
+  }
+
+  &__title {
+    font: var(--mat-sys-headline-medium);
+    margin: 0;
+  }
+
+  &__intro,
+  &__subtle {
+    margin: 0.25rem 0 1rem;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &__subtle {
+    font: var(--mat-sys-body-small);
+  }
+
+  &__layout {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+
+    @include bp.up(bp.$lg) {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      align-items: start;
+    }
+  }
+
+  &__results-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  &__results-title {
+    font: var(--mat-sys-title-large);
+    margin: 0;
+  }
+
+  &__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__summary {
+    @include bp.up(bp.$lg) {
+      position: sticky;
+      top: 1rem;
+    }
+  }
+}

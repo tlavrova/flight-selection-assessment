@@ -1,0 +1,125 @@
+@use 'breakpoints' as bp;
+
+.flight-card {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.75rem;
+  background: var(--mat-sys-surface-container-lowest);
+
+  // Selected: thicker border + "Selected" badge + checked radio, not colour alone.
+  &--selected {
+    border: 3px solid var(--mat-sys-primary);
+  }
+
+  &__main {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+
+    @include bp.up(bp.$md) {
+      grid-template-columns: 13rem 1fr auto;
+      align-items: center;
+    }
+  }
+
+  &__airline {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+    font: var(--mat-sys-label-large);
+  }
+
+  &__name {
+    margin: 0;
+    font: var(--mat-sys-title-medium);
+  }
+
+  &__meta {
+    margin: 0;
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &__journey {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  &__point,
+  &__path {
+    display: grid;
+    margin: 0;
+  }
+
+  &__path {
+    justify-items: center;
+    text-align: center;
+    font: var(--mat-sys-body-small);
+  }
+
+  &__line {
+    width: 100%;
+    min-width: 2rem;
+    border-top: 2px solid var(--mat-sys-outline);
+  }
+
+  &__time {
+    font: var(--mat-sys-title-large);
+  }
+
+  &__badge {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    justify-self: start;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+    font: var(--mat-sys-label-large);
+  }
+
+  &__fares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  &__fares-label {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &__fare-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__fare {
+    padding-right: 0.75rem;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 0.5rem;
+
+    &--selected {
+      border: 2px solid var(--mat-sys-primary);
+      background: var(--mat-sys-primary-container);
+      font-weight: 500;
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<mat-card appearance="outlined" class="booking-summary">
+  <mat-card-content>
+    <h2 id="summary-heading" class="booking-summary__title">Your selection</h2>
+
+    @if (selection(); as selected) {
+      <p class="booking-summary__eyebrow">
+        Outbound
+        @if (departureDate(); as date) {
+          · {{ date | date: 'EEE, MMM d' }}
+        }
+      </p>
+      <p class="booking-summary__route">
+        {{ selected.flight.departureTime }} {{ selected.flight.origin.code }}
+        <span aria-hidden="true">→</span><span class="visually-hidden">to</span>
+        {{ selected.flight.arrivalTime }} {{ selected.flight.destination.code }}
+      </p>
+      <p class="booking-summary__meta">
+        {{ selected.flight.airline.name }} {{ selected.flight.flightNumber }} ·
+        {{ selected.fare.name }} fare
+      </p>
+
+      @if (breakdown(); as price) {
+        <dl class="booking-summary__prices">
+          <div class="booking-summary__row">
+            <dt>
+              Flight fare
+              @if (price.passengers > 1) {
+                ({{ price.passengers }} passengers)
+              }
+            </dt>
+            <dd>{{ price.fareTotal | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+          </div>
+          <div class="booking-summary__row">
+            <dt>Taxes and fees</dt>
+            <dd>{{ price.taxesTotal | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+          </div>
+          <div class="booking-summary__row booking-summary__row--total">
+            <dt>Total</dt>
+            <dd>{{ price.total | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+          </div>
+        </dl>
+      }
+    } @else {
+      <p class="booking-summary__empty" id="summary-empty">
+        No flight selected yet. Choose a fare to see your trip total.
+      </p>
+    }
+  </mat-card-content>
+</mat-card>
+
+<button
+  mat-flat-button
+  class="booking-summary__continue"
+  [disabled]="!selection()"
+  disabledInteractive
+  [attr.aria-describedby]="selection() ? null : 'summary-empty'"
+  (click)="onContinue()"
+>
+  Continue
+</button>

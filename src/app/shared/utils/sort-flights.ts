@@ -20,3 +20,9 @@ export function sortFlights(flights: readonly Flight[], key: SortKey): Flight[] 
 
   return [...flights].sort((a, b) => primary(a, b) || byDeparture(a, b));
 }
+
+/** Visible labels for the sort options, reused by the control and the announcement. */
+export const SORT_LABELS: Readonly<Record<SortKey, string>> = {
+  price: 'Lowest price',
+  duration: 'Shortest duration',
+};
