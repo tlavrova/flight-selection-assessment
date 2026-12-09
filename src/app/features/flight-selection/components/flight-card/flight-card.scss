@@ -1,3 +1,4 @@
+@use '@angular/material' as mat;
 @use 'breakpoints' as bp;
 
 .flight-card {
@@ -106,12 +107,22 @@
   }
 
   &__fare-group {
+    // 44px radio hit area so each fare meets the touch-target minimum.
+    @include mat.radio-overrides(
+      (
+        state-layer-size: 2.75rem,
+      )
+    );
+
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
   &__fare {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     padding-right: 0.75rem;
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: 0.5rem;
