@@ -53,6 +53,19 @@ describe('Flight selection page', () => {
     expect(await continueButton.isDisabled()).toBe(false);
   });
 
+  it('confirms on screen after Continue is pressed, and clears it when the fare changes', async () => {
+    const { loader, summary } = await renderPage(aSearchResult());
+    await (await loader.getHarness(MatRadioButtonHarness.with({ label: /Main · \$350/ }))).check();
+
+    await (await loader.getHarness(MatButtonHarness.with({ text: 'Continue' }))).click();
+
+    expect(summary()).toContain('Flight saved.');
+
+    await (await loader.getHarness(MatRadioButtonHarness.with({ label: /Basic · \$300/ }))).check();
+
+    expect(summary()).not.toContain('Flight saved.');
+  });
+
   it('reorders the flights by duration and announces the result count', async () => {
     const result = aSearchResult({
       flights: [

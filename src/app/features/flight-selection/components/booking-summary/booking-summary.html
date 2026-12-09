@@ -58,3 +58,11 @@
 >
   Continue
 </button>
+
+<!-- Always rendered so screen readers pick up the change when the text appears. -->
+<p class="booking-summary__confirmation" role="status">
+  @if (confirmed()) {
+    <mat-icon aria-hidden="true">check_circle</mat-icon>
+    Flight saved. Checkout isn't part of this demo.
+  }
+</p>

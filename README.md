@@ -23,16 +23,16 @@ npm run e2e        # Playwright: keyboard flow + axe scan (first run: npx playwr
 
 ## Features mapped to the assignment
 
-| Requirement                                         | Where                                                                                                                                        |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search summary (route, dates, passengers)           | `SearchSummary`: From, To, Dates, Passengers and cabin                                                                                       |
-| Flights with airline, times, duration, stops, price | `FlightCard`: airline and flight number, departure and arrival time and airport, duration, "Nonstop" or "1 stop · DEN", and a price per fare |
-| Sort by price or duration                           | `SortControl` (`mat-select` "Sort by": Lowest price / Shortest duration)                                                                     |
-| Select a flight                                     | `FareOptions`: a `mat-radio-group` of Basic / Main / Flexible fares on each card                                                             |
-| Booking summary updates                             | `BookingSummary`: route, airline, fare, fare total, taxes and fees, total; Continue is enabled once a fare is chosen                         |
-| Material, usable on a narrow screen                 | Material form field, select, radio, card, button and icon; one column below 1024px (see Responsive behaviour)                                |
-| Accessibility                                       | See Accessibility                                                                                                                            |
-| At least two unit tests, documented command         | 7 unit tests, run with `npm run test:ci`                                                                                                     |
+| Requirement                                         | Where                                                                                                                                                        |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Search summary (route, dates, passengers)           | `SearchSummary`: From, To, Dates, Passengers and cabin                                                                                                       |
+| Flights with airline, times, duration, stops, price | `FlightCard`: airline and flight number, departure and arrival time and airport, duration, "Nonstop" or "1 stop · DEN", and a price per fare                 |
+| Sort by price or duration                           | `SortControl` (`mat-select` "Sort by": Lowest price / Shortest duration)                                                                                     |
+| Select a flight                                     | `FareOptions`: a `mat-radio-group` of Basic / Main / Flexible fares on each card                                                                             |
+| Booking summary updates                             | `BookingSummary`: route, airline, fare, fare total, taxes and fees, total; Continue is enabled once a fare is chosen and shows a "Flight saved" confirmation |
+| Material, usable on a narrow screen                 | Material form field, select, radio, card, button and icon; one column below 1024px (see Responsive behaviour)                                                |
+| Accessibility                                       | See Accessibility                                                                                                                                            |
+| At least two unit tests, documented command         | 8 unit tests, run with `npm run test:ci`                                                                                                                     |
 
 ## Architecture
 
@@ -81,7 +81,9 @@ src/styles/     _breakpoints.scss, _a11y.scss (focus ring, visually hidden, forc
 - **Selected state uses an inset shadow, not a thicker border,** so selecting doesn't make the
   fares jump. In forced-colours mode, which drops shadows, it falls back to a thicker border.
 - **Continue uses `disabledInteractive`:** it stays focusable while disabled and points to the
-  "No flight selected yet" hint. Checkout is out of scope, so Continue only makes an announcement.
+  "No flight selected yet" hint. Checkout is out of scope, so Continue shows "Flight saved. Checkout isn't part of this
+  demo." in a `role="status"` region: visible on screen and announced by screen readers. Choosing
+  another fare clears it. `isConfirmed` lives in the store, next to the selection.
 - **Data is loaded with `resource()` and a Promise, not RxJS.** For one-shot mock data this is
   the simplest signal-native option.
 - **Trade-off:** on screens narrower than 1024px the summary sits below the list, so a mobile
@@ -113,13 +115,14 @@ What was done:
 
 Checks run:
 
-- An axe WCAG 2.2 A/AA scan before and after a selection: 0 violations. It's in
+- An axe WCAG 2.2 A/AA scan before a selection, after one, and after Continue: 0 violations. It's in
   `e2e/app.spec.ts` and runs on desktop Chrome and on a Pixel 7 profile.
 - A keyboard-only walkthrough, also automated in the e2e tests:
   - skip link;
   - sort with Enter, ArrowDown, Enter;
   - Tab and arrow keys to a fare;
-  - summary, total and announcement checked.
+  - summary, total and announcement checked;
+  - Enter on Continue shows the "Flight saved" status.
 - Measured at 320, 360, 767 and 768px: no horizontal overflow and no interactive element under
   44px.
 - A screenshot with forced colours emulated, to check the selected state stays visible.
@@ -139,17 +142,18 @@ Checks run:
 
 ## Tests
 
-Unit tests (Vitest; `npm run test:ci`), 7 in total:
+Unit tests (Vitest; `npm run test:ci`), 8 in total:
 
-| File                            | Test                                                                              | Why                                                                |
-| ------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `sort-flights.spec.ts`          | Cheapest flight first, and the earlier departure first when prices tie            | The core sort rule, including the tie, without the UI              |
-|                                 | Shortest flight first when sorting by duration                                    | The second sort option                                             |
-| `flight-selection-page.spec.ts` | Asks the customer to choose a fare and keeps Continue disabled before a selection | Empty state and the disabled action                                |
-|                                 | Shows the chosen flight and the total for all passengers after a fare is chosen   | Selection updates the summary; 2 passengers: (350 + 42) × 2 = $784 |
-|                                 | Reorders the flights by duration and announces the result count                   | Sort through the real `mat-select`, plus the screen-reader message |
-| `fare-options.spec.ts`          | Emits the fare class the customer picks                                           | The component contract between the radio group and its parent      |
-| `app.spec.ts`                   | Skip link targets the main landmark                                               | The app shell's keyboard entry point                               |
+| File                            | Test                                                                              | Why                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `sort-flights.spec.ts`          | Cheapest flight first, and the earlier departure first when prices tie            | The core sort rule, including the tie, without the UI                             |
+|                                 | Shortest flight first when sorting by duration                                    | The second sort option                                                            |
+| `flight-selection-page.spec.ts` | Asks the customer to choose a fare and keeps Continue disabled before a selection | Empty state and the disabled action                                               |
+|                                 | Shows the chosen flight and the total for all passengers after a fare is chosen   | Selection updates the summary; 2 passengers: (350 + 42) × 2 = $784                |
+|                                 | Confirms on screen after Continue is pressed, and clears it when the fare changes | Continue gives visible feedback, and it isn't left stale after the choice changes |
+|                                 | Reorders the flights by duration and announces the result count                   | Sort through the real `mat-select`, plus the screen-reader message                |
+| `fare-options.spec.ts`          | Emits the fare class the customer picks                                           | The component contract between the radio group and its parent                     |
+| `app.spec.ts`                   | Skip link targets the main landmark                                               | The app shell's keyboard entry point                                              |
 
 The page tests use Material test harnesses (`MatSelectHarness`, `MatRadioButtonHarness`,
 `MatButtonHarness`) and a stub `FlightsData`. The test data comes from small factories
@@ -165,7 +169,7 @@ desktop and mobile.
 - Prices are per passenger in USD. Taxes and fees are a flat $42 per passenger, and
   Total = (fare + taxes) × passengers.
 - Times are local airport times, so arrival minus departure doesn't equal the duration.
-- No checkout, payment, routing or backend. Continue only confirms with an announcement.
+- No checkout, payment, routing or backend. Continue only confirms the selection on screen.
 
 ## With more time I would
 

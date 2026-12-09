@@ -60,6 +60,7 @@
       [selection]="store.selectedFare()"
       [breakdown]="store.priceBreakdown()"
       [departureDate]="store.criteria()?.departureDate ?? null"
+      [confirmed]="store.isConfirmed()"
       (continued)="onContinue()"
     />
   </aside>
