@@ -1,0 +1,18 @@
+// Shared design tokens. Colours and type come from the Material 3 theme (var(--mat-sys-*));
+// this file holds the sizes and surfaces Material doesn't. Usage:
+//   @use 'tokens';
+//   .x { min-height: tokens.$touch-target; @include tokens.surface-card; }
+
+// WCAG 2.5.5 / Apple HIG minimum hit area (44px).
+$touch-target: 2.75rem;
+
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-pill: 1rem;
+
+// Outlined surface used by cards and panels.
+@mixin surface-card {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: $radius-md;
+  background: var(--mat-sys-surface-container-lowest);
+}

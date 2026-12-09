@@ -43,24 +43,12 @@
     }
   </div>
 
-  <div class="flight-card__fares">
-    <span class="flight-card__fares-label" [id]="faresLabelId()">Choose a fare:</span>
-    <mat-radio-group
-      class="flight-card__fare-group"
-      [name]="f.id + '-fare'"
-      [value]="selectedFareClass()"
-      [attr.aria-labelledby]="faresLabelId() + ' ' + headingId()"
-      (change)="onFareChange($event)"
-    >
-      @for (fare of f.fares; track fare.fareClass) {
-        <mat-radio-button
-          class="flight-card__fare"
-          [class.flight-card__fare--selected]="fare.fareClass === selectedFareClass()"
-          [value]="fare.fareClass"
-        >
-          {{ fare.name }} · {{ fare.price | currency: 'USD' : 'symbol' : '1.0-0' }}
-        </mat-radio-button>
-      }
-    </mat-radio-group>
-  </div>
+  <app-fare-options
+    class="flight-card__fares"
+    [fares]="f.fares"
+    [groupName]="f.id + '-fare'"
+    [describedFlightId]="headingId()"
+    [selectedFareClass]="selectedFareClass()"
+    (fareSelected)="fareSelected.emit($event)"
+  />
 </article>

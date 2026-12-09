@@ -1,0 +1,55 @@
+@use '@angular/material' as mat;
+@use 'a11y';
+@use 'tokens';
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.fare-options {
+  &__label {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &__group {
+    // 44px radio hit area so each fare meets the touch-target minimum.
+    @include mat.radio-overrides(
+      (
+        state-layer-size: tokens.$touch-target,
+      )
+    );
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__fare {
+    display: inline-flex;
+    align-items: center;
+    min-height: tokens.$touch-target;
+    padding-right: 0.75rem;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: tokens.$radius-sm;
+
+    // Material's focus ripple is too faint (under 3:1), so ring the whole option.
+    &:has(input:focus-visible) {
+      @include a11y.focus-ring;
+    }
+
+    // Same 1px border as unselected plus an inset shadow, so the row doesn't shift.
+    &--selected {
+      border-color: var(--mat-sys-primary);
+      box-shadow: inset 0 0 0 1px var(--mat-sys-primary);
+      background: var(--mat-sys-primary-container);
+      font: var(--mat-sys-label-large);
+
+      @include a11y.forced-colors {
+        border-width: 2px;
+      }
+    }
+  }
+}

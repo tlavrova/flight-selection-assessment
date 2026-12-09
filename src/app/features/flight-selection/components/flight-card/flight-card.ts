@@ -1,14 +1,13 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { MatRadioChange, MatRadioModule } from '@angular/material/radio';
 import { FareClass, Flight } from '../../../../core/models/flight.model';
 import { formatDuration, formatStops } from '../../../../shared/utils/flight-format';
+import { FareOptions } from '../fare-options/fare-options';
 
-/** One flight with its fares as a radio group. Emits the chosen fare class. */
+/** One flight: airline, times, duration, stops, and its fare options. */
 @Component({
   selector: 'app-flight-card',
-  imports: [CurrencyPipe, MatIconModule, MatRadioModule],
+  imports: [MatIconModule, FareOptions],
   templateUrl: './flight-card.html',
   styleUrl: './flight-card.scss',
 })
@@ -20,11 +19,6 @@ export class FlightCard {
 
   protected readonly isSelected = computed(() => this.selectedFareClass() !== null);
   protected readonly headingId = computed(() => `flight-${this.flight().id}-heading`);
-  protected readonly faresLabelId = computed(() => `flight-${this.flight().id}-fares`);
   protected readonly duration = computed(() => formatDuration(this.flight().durationMinutes));
   protected readonly stops = computed(() => formatStops(this.flight().stops));
-
-  protected onFareChange(event: MatRadioChange<FareClass>): void {
-    this.fareSelected.emit(event.value);
-  }
 }
