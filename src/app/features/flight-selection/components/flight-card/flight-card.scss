@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+@use 'a11y';
 @use 'breakpoints' as bp;
 
 .flight-card {
@@ -106,15 +108,30 @@
   }
 
   &__fare-group {
+    // 44px radio hit area so each fare meets the touch-target minimum.
+    @include mat.radio-overrides(
+      (
+        state-layer-size: 2.75rem,
+      )
+    );
+
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
   &__fare {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     padding-right: 0.75rem;
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: 0.5rem;
+
+    // Material's focus ripple is too faint (under 3:1), so ring the whole option.
+    &:has(input:focus-visible) {
+      @include a11y.focus-ring;
+    }
 
     &--selected {
       border: 2px solid var(--mat-sys-primary);
