@@ -40,10 +40,16 @@
       @include a11y.focus-ring;
     }
 
+    // Same 1px border as unselected plus an inset shadow, so the row doesn't shift.
     &--selected {
-      border: 2px solid var(--mat-sys-primary);
+      border-color: var(--mat-sys-primary);
+      box-shadow: inset 0 0 0 1px var(--mat-sys-primary);
       background: var(--mat-sys-primary-container);
-      font-weight: 500;
+      font: var(--mat-sys-label-large);
+
+      @include a11y.forced-colors {
+        border-width: 2px;
+      }
     }
   }
 }
