@@ -49,10 +49,7 @@ export class FlightSelectionPage {
   }
 
   protected onContinue(): void {
-    // Checkout is out of scope: confirm the choice instead of navigating.
-    void this.announcer.announce(
-      'Your flight is saved. Checkout is not part of this demo.',
-      'polite',
-    );
+    // The summary shows the confirmation in a role="status" region, which also announces it.
+    this.store.confirmSelection();
   }
 }

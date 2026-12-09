@@ -51,6 +51,19 @@
     }
   }
 
+  &__confirmation {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+    font: var(--mat-sys-body-large);
+
+    mat-icon {
+      flex: none;
+      color: var(--mat-sys-primary);
+    }
+  }
+
   &__continue {
     width: 100%;
     min-height: 3rem;

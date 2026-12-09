@@ -39,10 +39,14 @@ test('keyboard users can sort, choose a fare and see the total', async ({ page }
   await expect(page.locator('.cdk-live-announcer-element')).toContainText(
     'Selected Delta Air Lines DL 420, Main fare. Total $401.',
   );
-  await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
+  const continueButton = page.getByRole('button', { name: 'Continue' });
+  await expect(continueButton).toBeEnabled();
+  await continueButton.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'Flight saved.' })).toBeVisible();
 });
 
-test('page has no detectable WCAG A/AA violations before and after a selection', async ({
+test('page has no detectable WCAG A/AA violations before and after a selection and Continue', async ({
   page,
 }) => {
   await expectNoAxeViolations(page);
@@ -50,5 +54,10 @@ test('page has no detectable WCAG A/AA violations before and after a selection',
   await page.getByRole('radio', { name: 'Main · $309' }).check();
 
   await expect(page.locator('.flight-card--selected')).toContainText('Selected');
+  await expectNoAxeViolations(page);
+
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  await expect(page.getByText('Flight saved.')).toBeVisible();
   await expectNoAxeViolations(page);
 });

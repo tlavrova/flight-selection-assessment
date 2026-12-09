@@ -16,11 +16,14 @@ export class FlightStore {
 
   private readonly sortKeyState = signal<SortKey>('price');
   private readonly selectionState = signal<FlightSelection | null>(null);
+  private readonly confirmedState = signal(false);
 
   readonly isLoading = this.searchResource.isLoading;
   readonly error = this.searchResource.error;
   readonly sortKey = this.sortKeyState.asReadonly();
   readonly selection = this.selectionState.asReadonly();
+  /** True after Continue, until the customer picks a different fare. */
+  readonly isConfirmed = this.confirmedState.asReadonly();
 
   readonly criteria = computed(() => this.result()?.criteria);
   readonly flights = computed(() => sortFlights(this.result()?.flights ?? [], this.sortKey()));
@@ -52,5 +55,13 @@ export class FlightStore {
 
   selectFare(flightId: string, fareClass: FareClass): void {
     this.selectionState.set({ flightId, fareClass });
+    this.confirmedState.set(false);
+  }
+
+  /** Checkout is out of scope: Continue only marks the current selection as saved. */
+  confirmSelection(): void {
+    if (this.selectedFare()) {
+      this.confirmedState.set(true);
+    }
   }
 }
