@@ -20,3 +20,10 @@
   outline: 3px solid $color;
   outline-offset: 2px;
 }
+
+// Windows High Contrast / forced colours: box-shadows and backgrounds are dropped there.
+@mixin forced-colors {
+  @media (forced-colors: active) {
+    @content;
+  }
+}
