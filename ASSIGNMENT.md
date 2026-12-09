@@ -23,4 +23,6 @@ Rules live in CLAUDE.md / the angular-live-coding skill, so each prompt stays on
 6. `Step 5: unit tests and README. Run ng test --watch=false.`
 7. `Give me the 5-line demo script and 3 decisions I should explain.`
 
+Lost? `Which step am I on in the README playbook, and what's next?`
+
 If something breaks: `ng build fails with <paste error>. Fix only that, explain in one line.`

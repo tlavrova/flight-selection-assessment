@@ -33,14 +33,48 @@ npx playwright install chromium   # browsers for e2e tests
 | Format                              | `npm run format`                    |
 | E2E + accessibility scan            | `npm run e2e` (or `npm run e2e:ui`) |
 
-## Using it in an assessment
+## How to use this starter (step by step)
 
-1. Copy or clone this repo into a new folder and run `npm install` (do this before the interview).
-2. Paste the assignment into `ASSIGNMENT.md` (save a reference screenshot as `reference-ui.png`).
-3. Start Claude in the repo and send the first kickoff prompt from `ASSIGNMENT.md`:
+You can use it for any Angular assessment. The setup is generic; the placeholder home page is replaced each time.
+
+### Once
+
+1. Clone the repo, then run `npm install` and `npx playwright install chromium`.
+2. Run `npm start` and open http://localhost:4200 to check it works.
+
+### Before each interview (the evening before)
+
+3. Make a fresh copy for that interview so this template stays clean:
+   `git clone https://github.com/tlavrova/angular-assessment-starter.git <company>-assessment`
+   then `cd <company>-assessment && npm install`.
+4. Check it runs: `npm start` and `npm run test:ci`.
+5. Reread the "Running order inside a live assessment" in the prep doc.
+
+### In the interview
+
+6. Paste the assignment into `ASSIGNMENT.md`. Save a reference design as `reference-ui.png`.
+7. Start Claude in the folder (it reads `CLAUDE.md` automatically) and send:
    `Read ASSIGNMENT.md. Follow CLAUDE.md. Give me the plan only, no code.`
-4. Approve the plan, then build step by step with the short prompts listed in `ASSIGNMENT.md`.
-5. Replace `src/app/features/home` with the feature and update `src/app/app.routes.ts`.
+8. Check the plan, say it out loud to the interviewer, then reply `go`.
+9. Build step by step with the short prompts in `ASSIGNMENT.md`. After each step Claude gives
+   three bullets on what changed and why: retell them in your own words.
+10. Run the app after each step and read the files Claude wrote.
+
+### Last 10 minutes
+
+11. Run `npm run test:ci`, `npm run lint` and, if time allows, `npm run e2e`.
+12. Demo the flow with the keyboard only and describe one accessibility check.
+13. Fill in "Assumptions and decisions" below. Ask Claude for the demo script if needed.
+
+### If they give you their own project
+
+- Copy `CLAUDE.md` and `.claude/skills/` into it, delete the "This repo is already set up"
+  section from `CLAUDE.md`, and keep their Angular version and tooling.
+
+### Keeping the starter up to date
+
+- New Angular version: `ng update @angular/core @angular/cli @angular/material`.
+- Update the official Angular skills: `npx skills update`.
 
 ## Structure
 

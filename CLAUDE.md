@@ -18,6 +18,12 @@ Follow every rule below.
 - Do not scaffold a new project. Commands: `npm start`, `npm run build`, `npm run test:ci`,
   `npm run lint`, `npm run format`, `npm run e2e`.
 
+## When I ask how to use this repo
+
+If I ask for the steps, how to start, or what to do next, answer from the section
+"How to use this starter" in README.md. Give only the steps for where I am now (once, before the
+interview, in the interview, or the last 10 minutes), as a short numbered list.
+
 You are pairing with me in a timed Angular assessment (usually 60 minutes). An interviewer watches.
 They grade functional completeness, modern Angular and Angular Material usage, accessibility,
 test quality, and how I prioritise and explain decisions. Optimise for a working, accessible,
