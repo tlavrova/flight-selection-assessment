@@ -39,7 +39,8 @@ features/flight-selection/
   components/              presentational, input()/output() only:
     search-summary         <dl> of the search
     sort-control           mat-select "Sort by"
-    flight-card            flight details + fares as a mat-radio-group
+    flight-card            airline, times, duration, stops
+    fare-options           "Choose a fare" mat-radio-group for one flight
     booking-summary        selection, price breakdown, Continue
 ```
 
@@ -58,8 +59,9 @@ features/flight-selection/
   Landmarks: `header`, breadcrumb `nav`, `main`, `section`, `aside`.
 - Native radio semantics through `mat-radio-group`: Tab moves between flights, arrow keys between
   fares. Each group is labelled "Choose a fare: <airline> <flight>, departs <time>".
-- Selected state is not colour alone: 3px card border, "Selected" badge with icon, checked radio,
-  thicker fare border.
+- Selected state is not colour alone: 3px card outline, "Selected" badge with icon, checked radio,
+  heavier fare outline and text. The extra weight is an inset shadow, so nothing shifts; in
+  forced-colours mode it falls back to a thicker border.
 - `LiveAnnouncer` (polite) announces the sort result ("Sorted by shortest duration. 4 flights.") and
   the selection with its total.
 - Visible 3px focus ring everywhere, including fare options (Material's radio ripple is below 3:1).
@@ -75,6 +77,7 @@ measurement at 320, 360, 767 and 768px.
 
 ## Tests
 
+- `fare-options.spec.ts`: picking a fare emits its fare class.
 - `sort-flights.spec.ts`: cheapest first with a tie broken by departure; shortest first.
 - `flight-selection-page.spec.ts` (Material harnesses): empty summary and disabled Continue; choosing
   a fare shows the flight and the total for 2 passengers; sorting by duration reorders and announces.
