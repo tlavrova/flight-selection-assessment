@@ -1,6 +1,71 @@
-# Assignment
+# Live Coding Assignment: Airline Flight Selection
 
-<!-- Paste the full assignment text from the interviewer below this line. -->
+Time limit: 1 hour
+
+Build a single-page flight-selection experience using Angular. Focus on a working core flow,
+accessible interactions, and a few meaningful unit tests, not a complete booking application.
+
+## Scenario
+
+A customer is choosing a flight from a list of available options. Use local mock data; no
+backend is needed.
+
+## Requirements
+
+Create one page that includes:
+
+- A simple search summary, such as route, dates, and passenger count.
+- A list of flight options showing airline, departure and arrival times, duration, stops, and price.
+- A control to sort flights by price or duration.
+- A way to select a flight.
+- A booking summary that updates to show the selected flight and price.
+
+Use Angular Material components where appropriate. The page should remain usable on a narrow screen.
+
+## Accessibility
+
+- Use semantic headings and properly labelled controls.
+- Make all functionality keyboard-accessible, with a visible focus indicator.
+- Clearly indicate which flight is selected; do not rely on color alone.
+- Announce meaningful selection or result updates where appropriate.
+
+Before the end of the session, briefly demonstrate keyboard use and describe one accessibility
+check you performed. An automated scan is welcome if time permits.
+
+## Tests
+
+Add at least two unit tests for meaningful behavior, for example:
+
+- Sorting flights by price.
+- Selecting a flight updates the booking summary.
+
+Tests should be runnable with a documented command.
+
+## Scope and assumptions
+
+- Mock data is fine.
+- No real search, payment, routing, or backend integration is expected.
+- Prioritize a working, accessible flow over visual polish or extra features.
+- You may use an existing Angular project or scaffold one if time allows. Explain any setup assumptions.
+
+## Suggested time allocation
+
+- 5 minutes: clarify requirements and plan
+- 35 minutes: implement the page and interactions
+- 10 minutes: add tests
+- 10 minutes: run the app, verify keyboard behavior, and explain your choices
+
+## Evaluation
+
+Functional completeness, Angular and Angular Material usage, accessibility awareness, test
+quality, and how you prioritize and explain your decisions.
+
+## Reference UI
+
+"Choose your flight" page: search summary card (From / To / Dates / Passengers), "N flights"
+heading with a "Sort by" select, flight cards (airline, times, duration, stops) each with
+Basic / Main / Flexible fare buttons, and a "Your selection" summary (flight fare, taxes and
+fees, total) with a Continue button.
 
 # Extra context from me
 

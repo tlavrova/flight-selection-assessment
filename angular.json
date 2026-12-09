@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "angular-assessment-starter": {
+    "flight-selection": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "angular-assessment-starter:build:production"
+              "buildTarget": "flight-selection:build:production"
             },
             "development": {
-              "buildTarget": "angular-assessment-starter:build:development"
+              "buildTarget": "flight-selection:build:development"
             }
           },
           "defaultConfiguration": "development"
