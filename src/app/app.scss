@@ -1,4 +1,5 @@
 @use 'breakpoints' as bp;
+@use 'tokens';
 
 :host {
   display: flex;
@@ -13,7 +14,7 @@
   z-index: 10;
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: tokens.$touch-target;
   padding: 0.5rem 1rem;
   background: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
