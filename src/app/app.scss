@@ -1,0 +1,52 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-radius: 0.25rem;
+  transform: translateY(-150%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+
+  &__brand {
+    font: var(--mat-sys-title-medium);
+  }
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+
+  &:focus {
+    outline: none; // focused only by the skip link; not interactive
+  }
+
+  @include bp.up(bp.$md) {
+    padding: 1.5rem 2rem;
+  }
+}
