@@ -3,6 +3,7 @@ import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { TestBed } from '@angular/core/testing';
 import { MatButtonHarness } from '@angular/material/button/testing';
+import { MatFormFieldHarness } from '@angular/material/form-field/testing';
 import { MatRadioButtonHarness } from '@angular/material/radio/testing';
 import { MatSelectHarness } from '@angular/material/select/testing';
 import { FlightSearchResult } from '../../../core/models/search.model';
@@ -25,6 +26,10 @@ async function renderPage(result: FlightSearchResult) {
   return { loader, summary, flightHeadings, announce };
 }
 
+async function chooseFare(loader: HarnessLoader, label: RegExp): Promise<void> {
+  await (await loader.getHarness(MatRadioButtonHarness.with({ label }))).check();
+}
+
 describe('Flight selection page', () => {
   it('asks the customer to choose a fare and keeps Continue disabled before a selection', async () => {
     const { loader, summary } = await renderPage(aSearchResult());
@@ -43,8 +48,7 @@ describe('Flight selection page', () => {
     });
     const { loader, summary } = await renderPage(result);
 
-    const mainFare = await loader.getHarness(MatRadioButtonHarness.with({ label: /Main · \$350/ }));
-    await mainFare.check();
+    await chooseFare(loader, /Main · \$350/);
 
     // (350 fare + 42 taxes) × 2 passengers = 784
     expect(summary()).toContain('Delta Air Lines XX 1 · Main fare');
@@ -53,15 +57,21 @@ describe('Flight selection page', () => {
     expect(await continueButton.isDisabled()).toBe(false);
   });
 
-  it('confirms on screen after Continue is pressed, and clears it when the fare changes', async () => {
+  it('confirms on screen after Continue is pressed', async () => {
     const { loader, summary } = await renderPage(aSearchResult());
-    await (await loader.getHarness(MatRadioButtonHarness.with({ label: /Main · \$350/ }))).check();
+    await chooseFare(loader, /Main · \$350/);
 
     await (await loader.getHarness(MatButtonHarness.with({ text: 'Continue' }))).click();
 
     expect(summary()).toContain('Flight saved.');
+  });
 
-    await (await loader.getHarness(MatRadioButtonHarness.with({ label: /Basic · \$300/ }))).check();
+  it('clears the confirmation when the customer changes the fare', async () => {
+    const { loader, summary } = await renderPage(aSearchResult());
+    await chooseFare(loader, /Main · \$350/);
+    await (await loader.getHarness(MatButtonHarness.with({ text: 'Continue' }))).click();
+
+    await chooseFare(loader, /Basic · \$300/);
 
     expect(summary()).not.toContain('Flight saved.');
   });
@@ -85,9 +95,10 @@ describe('Flight selection page', () => {
     });
     const { loader, flightHeadings, announce } = await renderPage(result);
 
-    const sort = await loader.getHarness(
-      MatSelectHarness.with({ selector: '.sort-control mat-select' }),
+    const sortField = await loader.getHarness(
+      MatFormFieldHarness.with({ floatingLabelText: 'Sort by' }),
     );
+    const sort = (await sortField.getControl(MatSelectHarness))!;
     await sort.open();
     await sort.clickOptions({ text: 'Shortest duration' });
 
