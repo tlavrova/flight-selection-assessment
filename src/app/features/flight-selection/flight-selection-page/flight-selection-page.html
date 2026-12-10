@@ -8,16 +8,18 @@
 <h1 class="page__title">Choose your flight</h1>
 <p class="page__intro">Compare options and select the flight that works for you.</p>
 
-@if (store.criteria(); as criteria) {
-  <app-search-summary [criteria]="criteria" />
-}
+<app-search-summary [criteria]="store.criteria() ?? null" />
 
 <div class="page__layout">
-  <section class="page__results" aria-labelledby="results-heading">
+  <section
+    class="page__results"
+    [class.page__results--loading]="store.isLoading()"
+    aria-labelledby="results-heading"
+  >
     <div class="page__results-header">
       <div>
         <h2 id="results-heading" class="page__results-title">
-          {{ store.isLoading() ? 'Searching flights' : resultsHeading() }}
+          {{ store.isLoading() ? 'Searching…' : resultsHeading() }}
         </h2>
         @if (store.criteria(); as criteria) {
           <p class="page__subtle">Departing {{ criteria.departureDate | date: 'EEEE, MMMM d' }}</p>
@@ -53,11 +55,11 @@
           <li class="page__empty">No flights match your search.</li>
         }
       </ul>
-    }
 
-    <p class="page__subtle">
-      Prices shown are per passenger. Select a fare to update your trip summary.
-    </p>
+      <p class="page__subtle">
+        Prices shown are per passenger. Select a fare to update your trip summary.
+      </p>
+    }
   </section>
 
   <aside class="page__summary" aria-labelledby="summary-heading">
