@@ -95,7 +95,7 @@ src/styles/     _breakpoints.scss, _a11y.scss (focus ring, visually hidden, forc
 What was done:
 
 - **Headings and landmarks:** one `h1`, then `h2` for the search (visually hidden), the results
-  and the summary, and an `h3` per flight. Landmarks: `header`, breadcrumb `nav`, `main`,
+  and the summary, and an `h3` per flight. Landmarks: `header`, `main`,
   results `section`, summary `aside`. A skip link goes to `main`.
 - **Labelled controls:**
   - "Sort by" uses a `mat-label`.
