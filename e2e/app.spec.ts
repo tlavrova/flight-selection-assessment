@@ -46,6 +46,17 @@ test('keyboard users can sort, choose a fare and see the total', async ({ page }
   await expect(page.getByRole('status').filter({ hasText: 'Flight saved.' })).toBeVisible();
 });
 
+test('fits a 320 px wide screen without horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+});
+
 test('page has no detectable WCAG A/AA violations before and after a selection and Continue', async ({
   page,
 }) => {

@@ -1,9 +1,9 @@
-<nav class="page__breadcrumb" aria-label="Breadcrumb">
-  <ol>
-    <li>Flights</li>
-    <li aria-current="page">Search results</li>
-  </ol>
-</nav>
+<!-- Location only, no links: a plain line instead of a breadcrumb nav landmark. -->
+<p class="page__breadcrumb">
+  <span>Flights</span>
+  <span aria-hidden="true">/</span>
+  <span>Search results</span>
+</p>
 
 <h1 class="page__title">Choose your flight</h1>
 <p class="page__intro">Compare options and select the flight that works for you.</p>
@@ -26,11 +26,16 @@
       <app-sort-control [sortKey]="store.sortKey()" (sortKeyChange)="onSortChange($event)" />
     </div>
 
-    @if (store.isLoading()) {
-      <p role="status">Loading flights…</p>
-    } @else if (store.error()) {
+    <!-- Always rendered so screen readers pick up the change when the text appears. -->
+    <p class="page__status" role="status">
+      @if (store.isLoading()) {
+        Loading flights…
+      }
+    </p>
+
+    @if (store.error()) {
       <p role="alert">We couldn't load flights. Please try again later.</p>
-    } @else {
+    } @else if (!store.isLoading()) {
       <ul class="page__list">
         @for (flight of store.flights(); track flight.id) {
           <li>

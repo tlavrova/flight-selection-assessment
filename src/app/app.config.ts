@@ -7,7 +7,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // index.html loads the Material Symbols font, so mat-icon uses it by default.
+    // Self-hosted Material Symbols (angular.json styles), so mat-icon uses it by default.
     { provide: MAT_ICON_DEFAULT_OPTIONS, useValue: { fontSet: 'material-symbols-outlined' } },
   ],
 };
