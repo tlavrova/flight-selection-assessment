@@ -10,5 +10,8 @@ import { SearchCriteria } from '../../../../core/models/search.model';
   styleUrl: './search-summary.scss',
 })
 export class SearchSummary {
-  readonly criteria = input.required<SearchCriteria>();
+  /** Null while the search loads: the card keeps its size so the page doesn't shift. */
+  readonly criteria = input<SearchCriteria | null>(null);
+
+  protected readonly placeholderLabels = ['From', 'To', 'Dates', 'Passengers'];
 }

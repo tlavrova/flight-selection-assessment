@@ -53,6 +53,11 @@
     margin: 0;
   }
 
+  // While loading, fill the screen so nothing below jumps when the flights arrive.
+  &__results--loading {
+    min-height: 100vh;
+  }
+
   &__list {
     display: grid;
     gap: 1rem;
