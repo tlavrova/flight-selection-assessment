@@ -115,6 +115,8 @@ for announcements.
 - Angular Material where it fits: `mat-form-field` + `mat-select`, `mat-radio-group`,
   `mat-button-toggle-group`, `mat-button`, `mat-card`, `mat-toolbar`, `mat-icon`.
   Use the Material 3 theme tokens (`var(--mat-sys-primary)` etc.) for colours.
+- If the company has its own design system or UI library, use theirs instead of Material.
+  For custom-styled controls, use the Angular CDK or Angular Aria (accessible, unstyled).
 
 ## 4. SCSS rules
 
@@ -180,6 +182,20 @@ for announcements.
 - Usable at 320 px width and 200% zoom. Text contrast 4.5:1.
 - Visually hidden helper text for screen readers where the visual layout relies on position
   (for example "Departs", "Arrives").
+- Give each route a page title (`title` in `app.routes.ts`).
+- Disabled actions: keep them focusable with Material's `disabledInteractive` and show why
+  they are disabled (for example "Choose a fare to continue", linked with `aria-describedby`).
+- Loading and error states: `role="status"` for loading, `role="alert"` for errors.
+- Focus management: after the main action, move focus to the result or confirmation
+  (`tabindex="-1"` on the target). Keep focus when lists re-sort (`@for` tracked by id).
+  Dialogs trap focus and return it on close (`MatDialog` does this).
+- Forms: error messages in `mat-error` (linked to the field automatically); required fields
+  marked in text, not by colour alone.
+- Icon-only buttons need an `aria-label`; decorative icons stay hidden (`mat-icon` is by default).
+- Sticky headers or summary bars must not cover the focused element (WCAG 2.4.11).
+- Non-text contrast 3:1 for control borders, selected states and icons.
+- Add an e2e test that loads the feature page and runs the axe scan (copy `e2e/app.spec.ts`).
+  If time allows, try the flow with a screen reader (VoiceOver: Cmd+F5).
 
 ## 6. Unit tests: few, important, readable
 
