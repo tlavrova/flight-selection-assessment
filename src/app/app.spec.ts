@@ -4,10 +4,7 @@ import { App } from './app';
 
 describe('App shell', () => {
   async function renderShell(): Promise<HTMLElement> {
-    await TestBed.configureTestingModule({
-      imports: [App],
-      providers: [provideRouter([])],
-    }).compileComponents();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     return fixture.nativeElement;
