@@ -187,8 +187,20 @@ for announcements.
   function, including a tie), selecting updates the summary, empty state, a disabled action.
 - Test names are behaviour sentences: `it('shows the total for all passengers after a fare is chosen')`.
 - Arrange / Act / Assert separated by blank lines; one reason to fail per test.
-- Interact like a user: by role or label, or with Angular Material test harnesses
-  (`MatSelectHarness`, `MatRadioGroupHarness`). Don't call private methods.
+- Zoneless (no zone.js): after each action `await fixture.whenStable()`, then assert. Never
+  `fixture.detectChanges()`, `markForCheck()` or `fakeAsync`/`tick`; for delays use
+  `vi.useFakeTimers()`, or give the test a stub data service without delay.
+- Set inputs with `fixture.componentRef.setInput()` or
+  `TestBed.createComponent(X, { bindings: [inputBinding(...), outputBinding(...)] })`;
+  catch outputs with `outputBinding` and a `vi.fn()`.
+- Vitest APIs only (`vi.fn`, `vi.spyOn`), never Jasmine spies. Replace services with
+  `{ provide: X, useValue: stub }`; get them with `TestBed.inject()`.
+- Store tests: call methods and read the public signals directly; call `TestBed.tick()`
+  before asserting anything that depends on an `effect`.
+- Interact like a user: Angular Material test harnesses first (`MatSelectHarness`,
+  `MatRadioGroupHarness`, `MatButtonHarness.with({ text })`), then accessible names
+  (label text, `aria-label`). Don't call private methods. To check announcements,
+  `vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce')`.
 - Hide plumbing in small helpers (`renderPage()`, `chooseFare()`), and build test data
   with small factories so the numbers in assertions are visible.
 - Don't test Angular or Material themselves, and don't snapshot whole templates.
